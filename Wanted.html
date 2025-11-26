@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vintage WANTED Poster Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #8B7355, #6B4F2F);
+            color: #3E2723;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(139, 69, 19, 0.7);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 2px solid #5D4037;
+        }
+        
+        h1 {
+            font-family: 'Old English Text MT', 'UnifrakturMaguntia', serif;
+            font-size: 3.5rem;
+            color: #FFD700;
+            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.7);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #FFF8E1;
+            font-style: italic;
+        }
+        
+        .app-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        
+        .controls {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(245, 232, 200, 0.9);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 2px solid #8D6E63;
+        }
+        
+        .control-group {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #8D6E63;
+        }
+        
+        h2 {
+            font-family: 'Old English Text MT', 'UnifrakturMaguntia', serif;
+            color: #5D4037;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #5D4037;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #8D6E63;
+            border-radius: 5px;
+            background: #FFF8E1;
+            font-size: 1rem;
+        }
+        
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        button {
+            background: #8B4513;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background: #654321;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .preview {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .poster-frame {
+            width: 100%;
+            max-width: 500px;
+            background: #D7CCC8;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+            border: 15px solid #5D4037;
+        }
+        
+        #posterCanvas {
+            width: 100%;
+            background: #F5E8C8;
+            display: block;
+        }
+        
+        .instructions {
+            background: rgba(245, 232, 200, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 2px solid #8D6E63;
+        }
+        
+        .instructions h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            color: #FFF8E1;
+            font-style: italic;
+            width: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Vintage WANTED Poster</h1>
+            <p class="subtitle">Create your own old-west style wanted poster</p>
+        </header>
+        
+        <div class="app-container">
+            <div class="controls">
+                <div class="control-group">
+                    <h2>Upload Image</h2>
+                    <label for="imageUpload">Select a photo for your poster:</label>
+                    <input type="file" id="imageUpload" accept="image/*">
+                </div>
+                
+                <div class="control-group">
+                    <h2>Customize Text</h2>
+                    
+                    <label for="wantedText">Wanted Text:</label>
+                    <input type="text" id="wantedText" value="WANTED" placeholder="Enter wanted text">
+                    
+                    <label for="rewardText">Reward Amount:</label>
+                    <input type="text" id="rewardText" value="$5,000 REWARD" placeholder="Enter reward amount">
+                    
+                    <label for="crimeText">Crime Description:</label>
+                    <input type="text" id="crimeText" value="DEAD OR ALIVE" placeholder="Enter crime description">
+                    
+                    <label for="customText">Custom Message:</label>
+                    <textarea id="customText" placeholder="Enter your custom message here">FOR CRIMES AGAINST THE TOWN OF TOMBSTONE</textarea>
+                    
+                    <label for="locationText">Location & Date:</label>
+                    <input type="text" id="locationText" value="SHERIFF'S OFFICE - TOMBSTONE, ARIZONA - 1890" placeholder="Enter location and date">
+                </div>
+                
+                <div class="control-group">
+                    <h2>Style Options</h2>
+                    
+                    <label for="paperColor">Paper Color:</label>
+                    <select id="paperColor">
+                        <option value="#F5E8C8">Parchment</option>
+                        <option value="#E6D2B5">Aged Paper</option>
+                        <option value="#D7CCC8">Light Brown</option>
+                    </select>
+                    
+                    <label for="borderStyle">Border Style:</label>
+                    <select id="borderStyle">
+                        <option value="wood">Wood Frame</option>
+                        <option value="rope">Rope Border</option>
+                        <option value="simple">Simple Border</option>
+                    </select>
+                </div>
+                
+                <button id="generateBtn">Generate Poster</button>
+                <button id="downloadBtn">Download Poster</button>
+            </div>
+            
+            <div class="preview">
+                <div class="poster-frame">
+                    <canvas id="posterCanvas" width="800" height="1000"></canvas>
+                </div>
+                <p>Your poster preview will appear here</p>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h2>How to Use</h2>
+            <ol>
+                <li>Upload an image of the person you want on the poster</li>
+                <li>Customize the text fields to your liking</li>
+                <li>Choose your preferred style options</li>
+                <li>Click "Generate Poster" to update the preview</li>
+                <li>Click "Download Poster" to save your creation</li>
+            </ol>
+        </div>
+        
+        <footer>
+            <p>Vintage WANTED Poster Generator &copy; 2023 | Create authentic-looking old-west posters</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const canvas = document.getElementById('posterCanvas');
+            const ctx = canvas.getContext('2d');
+            const imageUpload = document.getElementById('imageUpload');
+            const generateBtn = document.getElementById('generateBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            
+            // Text customization elements
+            const wantedText = document.getElementById('wantedText');
+            const rewardText = document.getElementById('rewardText');
+            const crimeText = document.getElementById('crimeText');
+            const customText = document.getElementById('customText');
+            const locationText = document.getElementById('locationText');
+            
+            // Style options
+            const paperColor = document.getElementById('paperColor');
+            const borderStyle = document.getElementById('borderStyle');
+            
+            let userImage = null;
+            
+            // Load sample image for initial preview
+            const sampleImage = new Image();
+            sampleImage.onload = function() {
+                userImage = sampleImage;
+                generatePoster();
+            };
+            sampleImage.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzhENkU2MyIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjgwIiByPSI0MCIgZmlsbD0iI0E1ODg1NiIvPjxwYXRoIGQ9Ik0xMDAgMTQwIEM2MCAxNDAgNjAgMTgwIDEwMCAxODAgQzE0MCAxODAgMTQwIDE0MCAxMDAgMTQwIFoiIGZpbGw9IiNBNTg4NTYiLz48cmVjdCB4PSI2MCIgeT0iMTgwIiB3aWR0aD0iODAiIGhlaWdodD0iMjAiIGZpbGw9IiNBNTg4NTYiLz48L3N2Zz4=';
+            
+            // Handle image upload
+            imageUpload.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        userImage = new Image();
+                        userImage.onload = function() {
+                            generatePoster();
+                        };
+                        userImage.src = event.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // Generate poster when button is clicked
+            generateBtn.addEventListener('click', generatePoster);
+            
+            // Download poster
+            downloadBtn.addEventListener('click', function() {
+                const link = document.createElement('a');
+                link.download = 'vintage-wanted-poster.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+            
+            // Generate the poster
+            function generatePoster() {
+                // Clear canvas
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Draw background paper
+                ctx.fillStyle = paperColor.value;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Add paper texture
+                addPaperTexture();
+                
+                // Draw border based on selection
+                drawBorder();
+                
+                // Draw title
+                ctx.font = 'bold 80px "Old English Text MT", "UnifrakturMaguntia", serif';
+                ctx.fillStyle = '#8B0000';
+                ctx.textAlign = 'center';
+                ctx.fillText(wantedText.value.toUpperCase(), canvas.width / 2, 120);
+                
+                // Draw user image with vintage frame
+                if (userImage) {
+                    const imgWidth = 400;
+                    const imgHeight = 400;
+                    const imgX = (canvas.width - imgWidth) / 2;
+                    const imgY = 180;
+                    
+                    // Draw frame
+                    ctx.fillStyle = '#8B4513';
+                    ctx.fillRect(imgX - 10, imgY - 10, imgWidth + 20, imgHeight + 20);
+                    
+                    // Draw user image with sepia tone
+                    ctx.drawImage(userImage, imgX, imgY, imgWidth, imgHeight);
+                    applySepiaTone(imgX, imgY, imgWidth, imgHeight);
+                }
+                
+                // Draw reward text
+                ctx.font = 'bold 40px "Times New Roman", serif';
+                ctx.fillStyle = '#8B0000';
+                ctx.fillText(rewardText.value.toUpperCase(), canvas.width / 2, 650);
+                
+                // Draw crime description
+                ctx.font = '30px "Times New Roman", serif';
+                ctx.fillStyle = '#000';
+                ctx.fillText(crimeText.value.toUpperCase(), canvas.width / 2, 700);
+                
+                // Draw custom text
+                ctx.font = '24px "Times New Roman", serif';
+                ctx.fillStyle = '#5D4037';
+                wrapText(customText.value, canvas.width / 2, 750, 600, 28);
+                
+                // Draw location and date
+                ctx.font = '20px "Times New Roman", serif';
+                ctx.fillStyle = '#654321';
+                ctx.fillText(locationText.value.toUpperCase(), canvas.width / 2, canvas.height - 50);
+                
+                // Add aged effect
+                addAgingEffect();
+            }
+            
+            // Add paper texture
+            function addPaperTexture() {
+                for (let i = 0; i < 200; i++) {
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height;
+                    const radius = Math.random() * 3 + 1;
+                    
+                    ctx.beginPath();
+                    ctx.arc(x, y, radius, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(139, 69, 19, 0.05)';
+                    ctx.fill();
+                }
+            }
+            
+            // Draw border based on selection
+            function drawBorder() {
+                ctx.strokeStyle = '#5D4037';
+                ctx.lineWidth = 8;
+                
+                if (borderStyle.value === 'wood') {
+                    // Wood frame style
+                    ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+                    
+                    // Add wood grain effect
+                    for (let i = 0; i < 50; i++) {
+                        const x = Math.random() * canvas.width;
+                        const y = Math.random() * 40;
+                        const length = Math.random() * 100 + 50;
+                        
+                        ctx.beginPath();
+                        ctx.moveTo(x, y);
+                        ctx.lineTo(x + length, y);
+                        ctx.strokeStyle = 'rgba(139, 69, 19, 0.3)';
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                } else if (borderStyle.value === 'rope') {
+                    // Rope border style
+                    ctx.setLineDash([10, 5]);
+                    ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+                    ctx.setLineDash([]);
+                } else {
+                    // Simple border
+                    ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+                }
+            }
+            
+            // Apply sepia tone to image
+            function applySepiaTone(x, y, width, height) {
+                const imageData = ctx.getImageData(x, y, width, height);
+                const data = imageData.data;
+                
+                for (let i = 0; i < data.length; i += 4) {
+                    const r = data[i];
+                    const g = data[i + 1];
+                    const b = data[i + 2];
+                    
+                    // Convert to sepia
+                    data[i] = Math.min(255, (r * 0.393) + (g * 0.769) + (b * 0.189));
+                    data[i + 1] = Math.min(255, (r * 0.349) + (g * 0.686) + (b * 0.168));
+                    data[i + 2] = Math.min(255, (r * 0.272) + (g * 0.534) + (b * 0.131));
+                }
+                
+                ctx.putImageData(imageData, x, y);
+            }
+            
+            // Add aging effect to the poster
+            function addAgingEffect() {
+                // Add random spots to simulate aged paper
+                for (let i = 0; i < 80; i++) {
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height;
+                    const radius = Math.random() * 8 + 2;
+                    
+                    ctx.beginPath();
+                    ctx.arc(x, y, radius, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(139, 69, 19, 0.1)';
+                    ctx.fill();
+                }
+                
+                // Add some stains
+                for (let i = 0; i < 5; i++) {
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height;
+                    const radius = Math.random() * 30 + 10;
+                    
+                    ctx.beginPath();
+                    ctx.arc(x, y, radius, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(101, 67, 33, 0.05)';
+                    ctx.fill();
+                }
+            }
+            
+            // Helper function to wrap text
+            function wrapText(text, x, y, maxWidth, lineHeight) {
+                const words = text.split(' ');
+                let line = '';
+                let testLine = '';
+                let lineCount = 0;
+                
+                ctx.textAlign = 'center';
+                
+                for (let i = 0; i < words.length; i++) {
+                    testLine = line + words[i] + ' ';
+                    const metrics = ctx.measureText(testLine);
+                    const testWidth = metrics.width;
+                    
+                    if (testWidth > maxWidth && i > 0) {
+                        ctx.fillText(line, x, y);
+                        line = words[i] + ' ';
+                        y += lineHeight;
+                        lineCount++;
+                    } else {
+                        line = testLine;
+                    }
+                }
+                
+                ctx.fillText(line, x, y);
+            }
+            
+            // Initialize with a sample poster
+            generatePoster();
+        });
+    </script>
+</body>
+</html>
